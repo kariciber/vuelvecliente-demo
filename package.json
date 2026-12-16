@@ -1,0 +1,23 @@
+{
+  "name": "vuelvecliente-demo",
+  "version": "1.0.0",
+  "description": "Demo técnica independiente de VuelveCliente",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:api": "vite build --mode api",
+    "preview": "vite preview",
+    "test": "node --test src/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "lucide-react": "1.93.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.4.4"
+  },
+  "private": true
+}
