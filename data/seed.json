@@ -1,0 +1,84 @@
+[
+  {
+    "id": "demo-1",
+    "name": "Estudio Horizonte",
+    "email": "",
+    "phone": "",
+    "notes": "Ejemplo de cliente con mantenimiento mensual.",
+    "offset": 1,
+    "services": [
+      {
+        "id": "svc-1",
+        "service_type": "Mantenimiento web",
+        "offset": -5,
+        "price": 150,
+        "description": "Revisión mensual."
+      }
+    ],
+    "contacts": []
+  },
+  {
+    "id": "demo-2",
+    "name": "Taller Aurora",
+    "email": "",
+    "phone": "",
+    "notes": "Solicita una revisión de su servicio.",
+    "offset": 0,
+    "services": [
+      {
+        "id": "svc-2",
+        "service_type": "Consultoría digital",
+        "offset": -8,
+        "price": 220,
+        "description": "Auditoría inicial."
+      }
+    ],
+    "contacts": []
+  },
+  {
+    "id": "demo-3",
+    "name": "Casa Bruma",
+    "email": "",
+    "phone": "",
+    "notes": "Cliente pendiente de próxima visita.",
+    "offset": 4,
+    "services": [
+      {
+        "id": "svc-3",
+        "service_type": "Diseño web",
+        "offset": -12,
+        "price": 480,
+        "description": "Entrega de primera versión."
+      }
+    ],
+    "contacts": []
+  },
+  {
+    "id": "demo-4",
+    "name": "Luna Creativa",
+    "email": "",
+    "phone": "",
+    "notes": "Seguimiento de propuesta.",
+    "offset": -2,
+    "services": [
+      {
+        "id": "svc-4",
+        "service_type": "Configuración técnica",
+        "offset": -3,
+        "price": 95,
+        "description": "Configuración inicial."
+      }
+    ],
+    "contacts": []
+  },
+  {
+    "id": "demo-5",
+    "name": "Mercado Nube",
+    "email": "",
+    "phone": "",
+    "notes": "Ejemplo sin servicios registrados.",
+    "offset": 7,
+    "services": [],
+    "contacts": []
+  }
+]
