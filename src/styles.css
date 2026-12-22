@@ -1074,3 +1074,13 @@ footer {
 .demo-legal-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 12px; font-size: 13px; }
 .demo-legal-nav a { color: #c5b3ff; text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; }
 .demo-legal-nav a:focus-visible { outline: 2px solid #c8b7ff; outline-offset: 3px; }
+
+.demo-cookie-settings { border: 0; background: transparent; color: #c5b3ff; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 10px 4px; }
+.demo-cookie-banner { position: fixed; z-index: 9999; bottom: 14px; right: 14px; width: min(450px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow: auto; box-sizing: border-box; background: #2b2443; border: 1px solid #8271ae; border-radius: 12px; box-shadow: 0 12px 40px #0008; padding: 18px; text-align: left; color: #f5f2fc; font-size: 14px; }
+.demo-cookie-banner h2 { font-size: 18px; margin: 0 0 10px; }
+.demo-cookie-banner p { margin: 0 0 12px; line-height: 1.5; color: #ded5f2; }
+.demo-cookie-banner a { color: #d3c5ff; text-decoration: underline; }
+.demo-cookie-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.demo-cookie-actions button { min-height: 44px; border: 1px solid #bca9ff; background: #a78bfa; color: #201a35; font: inherit; font-weight: 600; border-radius: 8px; padding: 8px; cursor: pointer; }
+.demo-cookie-banner button:focus-visible, .demo-cookie-settings:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (max-width: 360px) { .demo-cookie-actions { grid-template-columns: 1fr; } }
