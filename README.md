@@ -13,6 +13,8 @@ Demostración independiente para el portfolio de **Karima García**, basada en l
 
 No hay clientes reales, secretos, acceso a producción, cobros, envío de correos, SMS, ni autenticación comercial. No introducir datos personales reales. La demo no demuestra usuarios a escala, alta disponibilidad ni certificaciones enterprise.
 
+La presentación pública incluye un enlace de contacto por correo a Suport KHARB IA para solicitar información. El enlace abre el cliente de correo del visitante; la aplicación no envía mensajes automáticamente, no registra solicitudes ni incorpora herramientas de seguimiento publicitario.
+
 ## Dos modos
 
 | Modo | Aplicación | Datos |
