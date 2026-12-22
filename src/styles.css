@@ -1070,3 +1070,7 @@ footer {
     padding-top: 24px;
   }
 }
+
+.demo-legal-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 12px; font-size: 13px; }
+.demo-legal-nav a { color: #c5b3ff; text-decoration: underline; text-underline-offset: 3px; padding: 8px 0; }
+.demo-legal-nav a:focus-visible { outline: 2px solid #c8b7ff; outline-offset: 3px; }
