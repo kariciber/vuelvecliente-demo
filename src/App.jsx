@@ -22,8 +22,12 @@ import {
   Layers,
   Database,
   Server,
+  Mail,
 } from "lucide-react";
 import { call, day, dashboard, apiMode } from "./demoApi.js";
+
+const contactEmail = "info.laguiadeterapias@gmail.com";
+const contactUrl = `mailto:${contactEmail}?subject=${encodeURIComponent("Solicitud de información sobre VuelveCliente")}&body=${encodeURIComponent("Hola, he probado la demo de VuelveCliente y me gustaría recibir más información sobre el software.\n\nGracias.")}`;
 
 const money = (n) =>
   new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(
@@ -270,7 +274,7 @@ function App() {
           </div>
           <div>
             Vuelve<span>Cliente</span>
-            <small>DEMO · PORTFOLIO</small>
+            <small>DEMO INTERACTIVA</small>
           </div>
           <button
             className="mobile-close icon-btn"
@@ -337,7 +341,7 @@ function App() {
             <ShieldCheck size={19} />
             <span>
               Explora libremente con datos de ejemplo. No introduzcas datos
-              personales reales.
+              personales reales. {!apiMode && "Tus cambios se guardan solo en este navegador."}
             </span>
           </div>
           {loading ? (
@@ -351,6 +355,23 @@ function App() {
               )}
               {page === "home" && (
                 <>
+                  {!apiMode && (
+                    <section className="panel demo-welcome" aria-labelledby="demo-welcome-title">
+                      <div className="demo-welcome-copy">
+                        <p className="demo-kicker">Demo interactiva gratuita</p>
+                        <h2 id="demo-welcome-title">Haz que tus clientes vuelvan.</h2>
+                        <p>Organiza tus clientes, registra sus servicios y programa el próximo contacto desde un único lugar.</p>
+                        <p className="demo-status">Producto en preparación · Sin registro, contratación ni cobros</p>
+                      </div>
+                      <div className="demo-contact">
+                        <a className="primary" href={contactUrl}>
+                          <Mail size={18} aria-hidden="true" /> Solicitar información
+                        </a>
+                        <small>Suport KHARB IA</small>
+                        <span className="demo-email">{contactEmail}</span>
+                      </div>
+                    </section>
+                  )}
                   <div className="page-heading">
                     <div>
                       <h1>Resumen de actividad</h1>
@@ -834,7 +855,7 @@ function App() {
             </>
           )}
           <footer>
-            VuelveCliente · demostración de portfolio · datos ficticios
+            VuelveCliente · demostración independiente · datos ficticios
           </footer>
         </main>
       </div>
