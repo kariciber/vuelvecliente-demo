@@ -27,7 +27,10 @@ import {
 import { call, day, dashboard, apiMode } from "./demoApi.js";
 
 const contactEmail = "info.laguiadeterapias@gmail.com";
-const contactUrl = `mailto:${contactEmail}?subject=${encodeURIComponent("Solicitud de información sobre VuelveCliente")}&body=${encodeURIComponent("Hola, he probado la demo de VuelveCliente y me gustaría recibir más información sobre el software.\n\nGracias.")}`;
+const contactSubject = "Solicitud de información sobre VuelveCliente";
+const contactMessage = "Hola, he probado la demo de VuelveCliente y me gustaría recibir más información sobre el software.\n\nGracias.";
+const contactUrl = `mailto:${contactEmail}?subject=${encodeURIComponent(contactSubject)}&body=${encodeURIComponent(contactMessage)}`;
+const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}&su=${encodeURIComponent(contactSubject)}&body=${encodeURIComponent(contactMessage)}`;
 
 const money = (n) =>
   new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(
@@ -77,7 +80,17 @@ function App() {
     [toast, setToast] = useState(""),
     [loading, setLoading] = useState(true),
     [saving, setSaving] = useState(false),
-    [mobile, setMobile] = useState(false);
+    [mobile, setMobile] = useState(false),
+    [inquiryOpen, setInquiryOpen] = useState(false),
+    [copyStatus, setCopyStatus] = useState("");
+  async function copyContactEmail() {
+    try {
+      await navigator.clipboard.writeText(contactEmail);
+      setCopyStatus("Correo copiado. Pégalo en tu aplicación de correo.");
+    } catch {
+      setCopyStatus("Selecciona y copia manualmente la dirección de correo.");
+    }
+  }
   const active = clients.find((c) => c.id === selected),
     stats = dashboard(clients),
     followups = clients
@@ -364,11 +377,39 @@ function App() {
                         <p className="demo-status">Producto en preparación · Sin registro, contratación ni cobros</p>
                       </div>
                       <div className="demo-contact">
-                        <a className="primary" href={contactUrl}>
+                        <button
+                          className="primary"
+                          type="button"
+                          aria-expanded={inquiryOpen}
+                          aria-controls="demo-inquiry"
+                          onClick={() => {
+                            setInquiryOpen((open) => !open);
+                            setCopyStatus("");
+                          }}
+                        >
                           <Mail size={18} aria-hidden="true" /> Solicitar información
-                        </a>
+                        </button>
                         <small>Suport KHARB IA</small>
                         <span className="demo-email">{contactEmail}</span>
+                      </div>
+                      <div className="demo-inquiry" id="demo-inquiry" hidden={!inquiryOpen}>
+                        <h3>Contacta con Suport KHARB IA</h3>
+                        <p>Envíanos tu consulta sin compromiso desde el servicio de correo que prefieras.</p>
+                        <label htmlFor="inquiry-email">Dirección de correo</label>
+                        <input
+                          id="inquiry-email"
+                          type="email"
+                          readOnly
+                          value={contactEmail}
+                          onFocus={(event) => event.target.select()}
+                        />
+                        <div className="demo-inquiry-actions">
+                          <button className="primary" type="button" onClick={copyContactEmail}>Copiar correo</button>
+                          <a className="secondary" href={gmailUrl} target="_blank" rel="noopener noreferrer">Abrir en Gmail</a>
+                          <a className="secondary" href={contactUrl}>Otra aplicación de correo</a>
+                        </div>
+                        <p className="demo-inquiry-help">Si no tienes sesión iniciada, copia la dirección y escribe desde tu correo habitual. La demo no envía mensajes automáticamente.</p>
+                        <p role="status" className="demo-copy-status">{copyStatus}</p>
                       </div>
                     </section>
                   )}
