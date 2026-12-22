@@ -993,3 +993,65 @@ footer {
     width: 100%;
   }
 }
+
+.demo-inquiry {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.demo-inquiry[hidden] {
+  display: none;
+}
+.demo-inquiry h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+.demo-inquiry p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.demo-inquiry label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.demo-inquiry input {
+  display: block;
+  width: min(100%, 440px);
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  color: #f5f2fc;
+  background: #211b38;
+  font-size: 14px;
+}
+.demo-inquiry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.demo-inquiry-actions > * {
+  min-height: 44px;
+  white-space: normal;
+  text-decoration: none;
+  text-align: center;
+}
+.demo-inquiry a:focus-visible {
+  outline: 2px solid #c8b7ff;
+  outline-offset: 3px;
+}
+.demo-inquiry p.demo-copy-status {
+  color: var(--green);
+  margin: 0;
+}
+@media (max-width: 480px) {
+  .demo-inquiry-actions > * {
+    width: 100%;
+  }
+}
