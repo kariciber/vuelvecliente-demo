@@ -25,6 +25,7 @@ import {
   Mail,
 } from "lucide-react";
 import { call, day, dashboard, apiMode } from "./demoApi.js";
+import PixelConsent from "./PixelConsent.jsx";
 
 const contactEmail = "info.laguiadeterapias@gmail.com";
 const contactSubject = "Solicitud de información sobre VuelveCliente";
@@ -905,6 +906,7 @@ function App() {
                 <a href="./legal/condiciones.html">Condiciones de uso</a>
               </nav>
             )}
+            {!apiMode && <PixelConsent />}
           </footer>
         </main>
       </div>
