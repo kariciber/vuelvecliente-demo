@@ -408,7 +408,7 @@ function App() {
                           <a className="secondary" href={gmailUrl} target="_blank" rel="noopener noreferrer">Abrir en Gmail</a>
                           <a className="secondary" href={contactUrl}>Otra aplicación de correo</a>
                         </div>
-                        <p className="demo-inquiry-help">Si no tienes sesión iniciada, copia la dirección y escribe desde tu correo habitual. La demo no envía mensajes automáticamente.</p>
+                        <p className="demo-inquiry-help">Si no tienes sesión iniciada, copia la dirección y escribe desde tu correo habitual. La demo no envía mensajes automáticamente. Consulta la <a href="./legal/privacidad.html">política de privacidad</a> antes de contactar.</p>
                         <p role="status" className="demo-copy-status">{copyStatus}</p>
                       </div>
                     </section>
@@ -897,6 +897,14 @@ function App() {
           )}
           <footer>
             VuelveCliente · demostración independiente · datos ficticios
+            {!apiMode && (
+              <nav className="demo-legal-nav" aria-label="Información legal">
+                <a href="./legal/aviso.html">Aviso legal</a>
+                <a href="./legal/privacidad.html">Privacidad</a>
+                <a href="./legal/cookies.html">Cookies</a>
+                <a href="./legal/condiciones.html">Condiciones de uso</a>
+              </nav>
+            )}
           </footer>
         </main>
       </div>
