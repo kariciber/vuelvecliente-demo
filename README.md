@@ -13,7 +13,7 @@ Demostración independiente para el portfolio de **Karima García**, basada en l
 
 No hay clientes reales, secretos, acceso a producción, cobros, envío de correos, SMS, ni autenticación comercial. No introducir datos personales reales. La demo no demuestra usuarios a escala, alta disponibilidad ni certificaciones enterprise.
 
-La presentación pública incluye opciones de contacto por correo a Suport KHARB IA: copiar la dirección, abrir Gmail o utilizar el cliente de correo del visitante. Si no existe una sesión iniciada o el navegador restringe el portapapeles, la dirección se puede seleccionar manualmente. La aplicación no envía mensajes automáticamente, no registra solicitudes ni incorpora herramientas de seguimiento publicitario.
+La presentación pública incluye opciones de contacto por correo a Suport KHARB IA: copiar la dirección, abrir Gmail o utilizar el cliente de correo del visitante. Si no existe una sesión iniciada o el navegador restringe el portapapeles, la dirección se puede seleccionar manualmente. La aplicación no envía mensajes automáticamente, no registra solicitudes. Las etiquetas opcionales de Meta y Google Analytics 4 se activan exclusivamente con los permisos independientes del visitante, y solo registran acciones limitadas.
 
 ## Dos modos
 
@@ -22,7 +22,7 @@ La presentación pública incluye opciones de contacto por correo a Suport KHARB
 | Público / GitHub Pages | React + Vite | Almacenamiento local del navegador, con restauración |
 | Técnico / local | React + API REST FastAPI | Datos ficticios en memoria, aislados por cookie de sesión |
 
-El modo público **no necesita ni consume Firebase ni una API externa**. En el modo técnico se ejecutan endpoints REST reales, con FastAPI, modelos Pydantic, validación y pruebas de aislamiento. La API solo está diseñada para uso local; no es una API autenticada para producción. La memoria se pierde al reiniciar el proceso, las sesiones caducan y se limitan a 100 registros por tipo. No exponer este backend a Internet.
+El modo público **no necesita ni consume Firebase ni una API de backend externa**. Las etiquetas externas opcionales solo se cargan tras su correspondiente consentimiento. En el modo técnico se ejecutan endpoints REST reales, con FastAPI, modelos Pydantic, validación y pruebas de aislamiento. La API solo está diseñada para uso local; no es una API autenticada para producción. La memoria se pierde al reiniciar el proceso, las sesiones caducan y se limitan a 100 registros por tipo. No exponer este backend a Internet.
 
 ## Ejecutar la demo en el PC (Windows)
 
@@ -89,3 +89,10 @@ Crear un repositorio **nuevo y vacío**, por ejemplo `vuelvecliente-demo`. No co
 En GitHub: Settings → Pages → Build and deployment → Source: GitHub Actions. El workflow de Pages construye y publica el frontend al hacer push en main. El backend se distribuye como código para ejecutar localmente, no se aloja en Pages. Revisar también la pestaña Actions para comprobar el resultado del despliegue.
 
 La publicación del repositorio y su visibilidad son decisiones de la autora. Esta entrega no publica ni cambia repositorios.
+
+## Medición de la demo pública
+
+- GA4: flujo de VuelveCliente Demo (`G-2EXB3F6K37`), sin medición mejorada en la consola GA4 ni funciones publicitarias de Google. Mantener la medición mejorada desactivada para impedir la captura automática de enlaces de correo o formularios. No instalar otra etiqueta de GA ni GTM en la misma demo.
+- Consentimientos independientes de analítica y publicidad, con rechazo, configuración y retirada en el pie. El permiso de Meta previamente guardado no activa Google Analytics.
+- Eventos aprobados: `page_view`, `demo_section_view` (sección fija), `demo_inquiry_open` y `demo_contact_click` (método fijo). Los clics no representan contactos completados. No se envían campos ni identificadores de clientes, URL de correo o términos de búsqueda; se limita la atribución UTM a valores permitidos.
+- Los eventos personalizados pueden configurarse posteriormente en Analytics como dimensiones/eventos clave. Tras publicar, comprobar que al rechazar no se carga la etiqueta; al aceptar solo analítica aparecen datos en Tiempo real. No prueba ventas ni suscripciones reales.
