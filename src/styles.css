@@ -1084,3 +1084,8 @@ footer {
 .demo-cookie-actions button { min-height: 44px; border: 1px solid #bca9ff; background: #a78bfa; color: #201a35; font: inherit; font-weight: 600; border-radius: 8px; padding: 8px; cursor: pointer; }
 .demo-cookie-banner button:focus-visible, .demo-cookie-settings:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (max-width: 360px) { .demo-cookie-actions { grid-template-columns: 1fr; } }
+
+.demo-cookie-option { display: flex; align-items: flex-start; gap: 10px; padding: 10px; margin: 0 0 10px; border: 1px solid #8271ae; border-radius: 8px; line-height: 1.4; cursor: pointer; }
+.demo-cookie-option input { width: 18px; height: 18px; flex: 0 0 18px; accent-color: #a78bfa; margin-top: 2px; }
+.demo-cookie-option input:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.demo-cookie-actions .demo-cookie-save { grid-column: 1 / -1; }
