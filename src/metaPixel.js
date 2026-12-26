@@ -2,9 +2,9 @@ export const PIXEL_ID = "1636516774890444";
 export const CONSENT_KEY = "vuelvecliente.demo.metaConsent.v1";
 export const CONSENT_AGE = 180 * 24 * 60 * 60 * 1000;
 
-export function readConsent(storage, now = Date.now()) {
+export function readConsent(storage, now = Date.now(), key = CONSENT_KEY) {
   try {
-    const value = JSON.parse(storage.getItem(CONSENT_KEY));
+    const value = JSON.parse(storage.getItem(key));
     if (value && ["accepted", "rejected"].includes(value.choice) &&
         Number.isFinite(value.at) && value.at <= now && now - value.at < CONSENT_AGE) {
       return value.choice;
@@ -13,14 +13,14 @@ export function readConsent(storage, now = Date.now()) {
   return null;
 }
 
-export function saveConsent(storage, choice, now = Date.now()) {
+export function saveConsent(storage, choice, now = Date.now(), key = CONSENT_KEY) {
   if (!["accepted", "rejected"].includes(choice)) return false;
   try {
-    storage.setItem(CONSENT_KEY, JSON.stringify({ choice, at: now }));
+    storage.setItem(key, JSON.stringify({ choice, at: now }));
     return true;
   } catch {
     // Don't retain a previous opt-in if the preference cannot be updated.
-    try { storage.removeItem(CONSENT_KEY); } catch {}
+    try { storage.removeItem(key); } catch {}
     return false;
   }
 }

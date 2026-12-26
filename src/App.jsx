@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { call, day, dashboard, apiMode } from "./demoApi.js";
 import PixelConsent from "./PixelConsent.jsx";
+import { trackDemoEvent } from "./demoAnalytics.js";
 
 const contactEmail = "info.laguiadeterapias@gmail.com";
 const contactSubject = "Solicitud de información sobre VuelveCliente";
@@ -85,6 +86,7 @@ function App() {
     [inquiryOpen, setInquiryOpen] = useState(false),
     [copyStatus, setCopyStatus] = useState("");
   async function copyContactEmail() {
+    trackDemoEvent("demo_contact_click", "copy_email");
     try {
       await navigator.clipboard.writeText(contactEmail);
       setCopyStatus("Correo copiado. Pégalo en tu aplicación de correo.");
@@ -119,6 +121,7 @@ function App() {
     return () => document.removeEventListener("keydown", onKey);
   }, [modal, saving]);
   function go(p) {
+    trackDemoEvent("demo_section_view", p);
     setPage(p);
     setSelected(null);
     setSearch("");
@@ -126,6 +129,7 @@ function App() {
     setError("");
   }
   function openClient(c) {
+    trackDemoEvent("demo_section_view", "detail");
     setSelected(c.id);
     setPage("detail");
     setMobile(false);
@@ -384,6 +388,7 @@ function App() {
                           aria-expanded={inquiryOpen}
                           aria-controls="demo-inquiry"
                           onClick={() => {
+                            if (!inquiryOpen) trackDemoEvent("demo_inquiry_open");
                             setInquiryOpen((open) => !open);
                             setCopyStatus("");
                           }}
@@ -406,8 +411,8 @@ function App() {
                         />
                         <div className="demo-inquiry-actions">
                           <button className="primary" type="button" onClick={copyContactEmail}>Copiar correo</button>
-                          <a className="secondary" href={gmailUrl} target="_blank" rel="noopener noreferrer">Abrir en Gmail</a>
-                          <a className="secondary" href={contactUrl}>Otra aplicación de correo</a>
+                          <a className="secondary" href={gmailUrl} onClick={() => trackDemoEvent("demo_contact_click", "gmail")} target="_blank" rel="noopener noreferrer">Abrir en Gmail</a>
+                          <a className="secondary" href={contactUrl} onClick={() => trackDemoEvent("demo_contact_click", "mail_app")}>Otra aplicación de correo</a>
                         </div>
                         <p className="demo-inquiry-help">Si no tienes sesión iniciada, copia la dirección y escribe desde tu correo habitual. La demo no envía mensajes automáticamente. Consulta la <a href="./legal/privacidad.html">política de privacidad</a> antes de contactar.</p>
                         <p role="status" className="demo-copy-status">{copyStatus}</p>
